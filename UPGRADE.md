@@ -4,6 +4,14 @@ This file includes only the most important items that should be addressed before
 
 Please also refer to [CHANGELOG.md](CHANGELOG.md) for a list of significant changes in the code that may affect the upgrade of some customizations.
 
+### 5.0.24
+
+#### ImportExportBundle - Import/Export Result Permissions
+
+- During the upgrade, the `View` permission on the `Import/Export result` entity is set to the `User` access level for every role, except `Administrator`, that has a wider level, for example, `ROLE_USER` and `ROLE_MANAGER`. The roles with the `User` level and the roles without the `View` permission are not changed.
+- After the upgrade, users of these roles can open only the export files and the error logs of the import and export jobs they ran. If a role needs access to the results of other users, set the `View` permission on `Import/Export result` to the required level on the role edit page.
+- Access to an export file or an error log also requires the `View` permission, at any access level, on the entity the import or export was run for, if this entity is protected by ACL.
+
 ### 5.0.23
 
 #### EmailBundle - Available in Template Entity Configuration
