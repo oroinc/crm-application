@@ -21,6 +21,11 @@ Please also refer to [CHANGELOG.md](CHANGELOG.md) for a list of significant chan
 - After the upgrade, users of these roles can open only the export files and the error logs of the import and export jobs they ran. If a role needs access to the results of other users, set the `View` permission on `Import/Export result` to the required level on the role edit page.
 - Access to an export file or an error log also requires the `View` permission, at any access level, on the entity the import or export was run for, if this entity is protected by ACL.
 
+#### QueryDesignerBundle - Stored Query Definitions Validation
+
+- The query definition of a segment or a report can no longer use a field that the query designer does not offer, or a column, filter or grouping column name that contains a join type or a join condition. Such a query definition cannot be saved, and a segment or a report that already uses it can no longer be displayed until it is fixed.
+- Run `./bin/console oro:query-designer:definition:security-check` after the upgrade and fix or delete every segment and report it lists.
+
 ### 5.0.23
 
 #### EmailBundle - Available in Template Entity Configuration
